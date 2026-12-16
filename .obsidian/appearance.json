@@ -1,0 +1,13 @@
+{
+  "accentColor": "",
+  "textFontFamily": "Inter",
+  "interfaceFontFamily": "Inter",
+  "monospaceFontFamily": "Consolas",
+  "theme": "moonstone",
+  "cssTheme": "Baseline",
+  "baseFontSize": 12,
+  "nativeMenus": true,
+  "translucency": false,
+  "baseFontSizeAction": true,
+  "showRibbon": true
+}

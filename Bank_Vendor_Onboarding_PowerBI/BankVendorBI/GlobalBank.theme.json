@@ -1,0 +1,17 @@
+{
+  "name": "GlobalBank Procurement",
+  "dataColors": [
+    "#00868B",
+    "#163E65",
+    "#829EAA",
+    "#C39245",
+    "#66B9B4",
+    "#64748B"
+  ],
+  "background": "#F0F4F7",
+  "foreground": "#18334B",
+  "tableAccent": "#00868B",
+  "good": "#258259",
+  "neutral": "#C39245",
+  "bad": "#BA453A"
+}

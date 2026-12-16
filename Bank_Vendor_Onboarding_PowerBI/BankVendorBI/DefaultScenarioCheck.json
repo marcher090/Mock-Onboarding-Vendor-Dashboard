@@ -1,0 +1,41 @@
+[
+  {
+    "vendor": "Meridian",
+    "received": 216000,
+    "resolved": 215606,
+    "backlog": 394,
+    "overdue": 24,
+    "sla": 0.9585401148391046,
+    "cost_per_resolved": 118.09137037002681,
+    "activated": 179299,
+    "quality": 0.9703,
+    "completion": 0.998175925925926,
+    "weighted_score": 93.27778077802068
+  },
+  {
+    "vendor": "Apex",
+    "received": 216000,
+    "resolved": 207351,
+    "backlog": 8649,
+    "overdue": 6415,
+    "sla": 0.39335715766984486,
+    "cost_per_resolved": 126.2941533920743,
+    "activated": 172429,
+    "quality": 0.9573,
+    "completion": 0.9599583333333334,
+    "weighted_score": 87.79561588490874
+  },
+  {
+    "vendor": "Northstar",
+    "received": 216000,
+    "resolved": 188354,
+    "backlog": 27646,
+    "overdue": 25412,
+    "sla": 0.053123374072225706,
+    "cost_per_resolved": 135.25013538337387,
+    "activated": 156632,
+    "quality": 0.9393,
+    "completion": 0.8720092592592592,
+    "weighted_score": 80.13477657997473
+  }
+]

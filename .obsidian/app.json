@@ -1,0 +1,12 @@
+{
+  "spellcheckLanguages": null,
+  "livePreview": false,
+  "showFrontmatter": true,
+  "showLineNumber": true,
+  "strictLineBreaks": true,
+  "alwaysUpdateLinks": true,
+  "attachmentFolderPath": "Images",
+  "tabSize": 4,
+  "autoConvertHtml": false,
+  "spellcheck": true
+}
