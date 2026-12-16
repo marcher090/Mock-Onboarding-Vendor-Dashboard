@@ -1,0 +1,20 @@
+table Profile
+	lineageTag: e00163d8-7b31-4c02-b9e0-4f21f0fe68ab
+
+	column 'Demand Profile'
+		dataType: string
+		lineageTag: 5d04740b-5df2-49df-90ab-bd435d6fdb84
+		summarizeBy: none
+		sourceColumn: Demand Profile
+
+	partition Profile = m
+		mode: import
+		source =
+				let
+				    Source = #table({"Demand Profile"}, {{"Seasonal"}, {"Flat"}}),
+				    Typed = Table.TransformColumnTypes(Source, {{"Demand Profile", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

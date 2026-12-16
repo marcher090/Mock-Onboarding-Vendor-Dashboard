@@ -1,0 +1,27 @@
+table Metrics
+	lineageTag: 3c360c78-75ae-4bae-b141-91a9db9ce419
+
+	column Metric
+		dataType: string
+		lineageTag: 4caa35e6-9b74-4f02-a4b9-c89fb6e6e2ff
+		summarizeBy: none
+		sourceColumn: Metric
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		lineageTag: c3c23a0b-3684-4c8d-b0a5-fd6a284eb577
+		summarizeBy: none
+		sourceColumn: Order
+
+	partition Metrics = m
+		mode: import
+		source =
+				let
+				    Source = #table({"Metric", "Order"}, {{"SLA attainment", 1}, {"Avg turnaround (days)", 2}, {"First-pass quality", 3}, {"Exception rate", 4}, {"Completion rate", 5}, {"Open cases", 6}, {"Overdue open", 7}, {"Cost / resolved", 8}}),
+				    Typed = Table.TransformColumnTypes(Source, {{"Metric", type text}, {"Order", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

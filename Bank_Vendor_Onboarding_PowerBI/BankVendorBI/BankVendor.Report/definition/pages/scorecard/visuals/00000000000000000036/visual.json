@@ -4,14 +4,87 @@
   "position": {
     "x": 756,
     "y": 694,
-    "width": 828,
-    "height": 155,
     "z": 54000,
+    "height": 155,
+    "width": 828,
     "tabOrder": 54000
   },
   "visual": {
     "visualType": "textbox",
-    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Decision rules",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "16px",
+                      "color": "#153650"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Compliance and other static scores represent illustrative due diligence. ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "16px",
+                      "color": "#153650"
+                    }
+                  }
+                ],
+                "listType": "bullet"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Operations combines SLA (50%), completion (25%), and quality (25%). ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "16px",
+                      "color": "#153650"
+                    }
+                  }
+                ],
+                "listType": "bullet"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Commercial = lowest unit cost / vendor unit cost × 100. ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "16px",
+                      "color": "#153650"
+                    }
+                  }
+                ],
+                "listType": "bullet"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Pending mandatory gates exclude a vendor from the preferred-bidder recommendation.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "16px",
+                      "color": "#153650"
+                    }
+                  }
+                ],
+                "listType": "bullet"
+              }
+            ]
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "background": [
         {
@@ -58,43 +131,6 @@
         }
       ]
     },
-    "objects": {
-      "general": [
-        {
-          "properties": {
-            "paragraphs": [
-              {
-                "textRuns": [
-                  {
-                    "value": "Decision rules",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "16px",
-                      "color": "#153650",
-                      "fontWeight": "normal"
-                    }
-                  }
-                ],
-                "horizontalTextAlignment": "left"
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Compliance and other static scores represent illustrative due diligence. Operations combines SLA (50%), completion (25%), and quality (25%). Commercial = lowest unit cost / vendor unit cost × 100. Pending mandatory gates exclude a vendor from the preferred-bidder recommendation.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "16px",
-                      "color": "#153650",
-                      "fontWeight": "normal"
-                    }
-                  }
-                ],
-                "horizontalTextAlignment": "left"
-              }
-            ]
-          }
-        }
-      ]
-    }
+    "drillFilterOtherVisuals": true
   }
 }

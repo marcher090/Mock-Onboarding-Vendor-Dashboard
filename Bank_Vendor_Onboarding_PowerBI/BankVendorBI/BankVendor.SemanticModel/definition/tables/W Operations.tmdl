@@ -1,0 +1,20 @@
+table 'W Operations'
+	lineageTag: 1ee515b0-8106-430f-86ed-05e2aac76b4a
+
+	column Weight
+		dataType: int64
+		lineageTag: 58022a4b-1861-4f18-9db0-efa95d04dd6e
+		summarizeBy: none
+		sourceColumn: Weight
+
+	partition 'W Operations' = m
+		mode: import
+		source =
+				let
+				    Source = #table({"Weight"}, {{0}, {5}, {10}, {15}, {20}, {25}, {30}, {35}, {40}, {45}, {50}, {55}, {60}, {65}, {70}, {75}, {80}, {85}, {90}, {95}, {100}}),
+				    Typed = Table.TransformColumnTypes(Source, {{"Weight", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,20 @@
+table 'W Compliance'
+	lineageTag: 0b38c9d5-6799-478e-bca5-4a36dcdbc384
+
+	column Weight
+		dataType: int64
+		lineageTag: da4522ce-2d33-4aa0-8b29-0acf5b065168
+		summarizeBy: none
+		sourceColumn: Weight
+
+	partition 'W Compliance' = m
+		mode: import
+		source =
+				let
+				    Source = #table({"Weight"}, {{0}, {5}, {10}, {15}, {20}, {25}, {30}, {35}, {40}, {45}, {50}, {55}, {60}, {65}, {70}, {75}, {80}, {85}, {90}, {95}, {100}}),
+				    Typed = Table.TransformColumnTypes(Source, {{"Weight", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

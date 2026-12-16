@@ -1,0 +1,8 @@
+relationship f7090135-3bc6-4b13-bc4d-dc738d2e282e
+	fromColumn: Simulation.Vendor
+	toColumn: Vendors.Vendor
+
+relationship f945cddd-6cc7-41f7-b561-c6c0c5773139
+	fromColumn: Simulation.MonthNo
+	toColumn: Months.MonthNo
+

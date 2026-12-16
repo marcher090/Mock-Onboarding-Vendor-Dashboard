@@ -1,0 +1,27 @@
+table Stages
+	lineageTag: f78403b3-c731-48bc-98f9-6775b943e63b
+
+	column Stage
+		dataType: string
+		lineageTag: fe6da623-d543-46ca-9c74-ee4a1111cfb1
+		summarizeBy: none
+		sourceColumn: Stage
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		lineageTag: b7646664-e821-4728-8544-c349d94ea973
+		summarizeBy: none
+		sourceColumn: Order
+
+	partition Stages = m
+		mode: import
+		source =
+				let
+				    Source = #table({"Stage", "Order"}, {{"Applications received", 1}, {"Resolved", 2}, {"Approved", 3}, {"Activated", 4}}),
+				    Typed = Table.TransformColumnTypes(Source, {{"Stage", type text}, {"Order", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,33 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Simulation", "Vendors", "Months", "Complexity", "Demand", "Staffing", "Profile", "Horizon", "SLA", "W Compliance", "W Operations", "W Technology", "W Security", "W Commercial", "W Implementation", "Stages", "Metrics", "KPIs"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Simulation
+ref table Vendors
+ref table Months
+ref table Complexity
+ref table Demand
+ref table Staffing
+ref table Profile
+ref table Horizon
+ref table SLA
+ref table 'W Compliance'
+ref table 'W Operations'
+ref table 'W Technology'
+ref table 'W Security'
+ref table 'W Commercial'
+ref table 'W Implementation'
+ref table Stages
+ref table Metrics
+ref table KPIs
+

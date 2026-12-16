@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "BankVendor"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "65819669-2ccc-4647-a691-10f86ca4aaec"
+  }
+}

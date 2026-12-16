@@ -1,0 +1,492 @@
+table KPIs
+	lineageTag: 811ca84f-a998-40b5-9855-93a171b32c12
+
+	measure 'Selected Complexity' = SELECTEDVALUE('Complexity'[Complexity], "Complex")
+		isHidden
+		lineageTag: 54dd268f-f143-4d41-8e28-3ce14bbc280c
+
+	measure 'Selected Demand' = SELECTEDVALUE('Demand'[Monthly Volume], 18000)
+		isHidden
+		lineageTag: bde01e22-ada4-4beb-99fb-54a22dfbe451
+
+	measure 'Selected Staffing' = SELECTEDVALUE('Staffing'[Staffing %], 100)
+		isHidden
+		lineageTag: 6b48ca98-fde7-4893-a140-2147640e3b78
+
+	measure 'Selected Profile' = SELECTEDVALUE('Profile'[Demand Profile], "Seasonal")
+		isHidden
+		lineageTag: 6b17e121-84fc-4361-9610-160f4c13f731
+
+	measure 'Selected Horizon' = SELECTEDVALUE('Horizon'[Months], 12)
+		isHidden
+		lineageTag: 1d09e88d-8d9d-416c-b8d8-488b9f5a1b1f
+
+	measure 'Selected SLA' = SELECTEDVALUE('SLA'[Business Days], 3)
+		isHidden
+		lineageTag: 64c570fc-8097-4cf2-b225-54f65256e3ca
+
+	measure 'Weight Compliance' = SELECTEDVALUE('W Compliance'[Weight], 25)
+		isHidden
+		lineageTag: be7d78e7-ac9d-416b-b26c-c696ef1844e9
+
+	measure 'Weight Operations' = SELECTEDVALUE('W Operations'[Weight], 20)
+		isHidden
+		lineageTag: 941011cb-cb6b-423d-8b41-9afdcfdde368
+
+	measure 'Weight Technology' = SELECTEDVALUE('W Technology'[Weight], 15)
+		isHidden
+		lineageTag: bea876be-b3f0-41c3-9113-e8c7097a0f6e
+
+	measure 'Weight Security' = SELECTEDVALUE('W Security'[Weight], 15)
+		isHidden
+		lineageTag: b7b8b3eb-8e3b-4b05-aeca-9904910c6b28
+
+	measure 'Weight Commercial' = SELECTEDVALUE('W Commercial'[Weight], 15)
+		isHidden
+		lineageTag: 29cb26c6-6cfb-4e1c-8709-4b117e1f6fce
+
+	measure 'Weight Implementation' = SELECTEDVALUE('W Implementation'[Weight], 10)
+		isHidden
+		lineageTag: e92da87f-35e2-46f8-a03e-fdf6af28ecdd
+
+	measure 'Applications Received' =
+			IF(HASONEVALUE('Vendors'[Vendor]),
+			VAR _mix = [Selected Complexity]
+			VAR _vol = [Selected Demand]
+			VAR _staff = [Selected Staffing]
+			VAR _profile = [Selected Profile]
+			VAR _h = [Selected Horizon]
+			RETURN CALCULATE(SUM('Simulation'[Received]), 'Simulation'[Complexity] = _mix, 'Simulation'[Volume] = _vol, 'Simulation'[Staffing] = _staff, 'Simulation'[Demand Profile] = _profile, KEEPFILTERS('Simulation'[MonthNo] <= _h))
+			)
+		formatString: #,0
+		lineageTag: 9056581a-25c6-43ed-8bb2-86dabf2a0d1f
+
+	measure 'Available Capacity' =
+			IF(HASONEVALUE('Vendors'[Vendor]),
+			VAR _mix = [Selected Complexity]
+			VAR _vol = [Selected Demand]
+			VAR _staff = [Selected Staffing]
+			VAR _profile = [Selected Profile]
+			VAR _h = [Selected Horizon]
+			RETURN CALCULATE(SUM('Simulation'[Capacity]), 'Simulation'[Complexity] = _mix, 'Simulation'[Volume] = _vol, 'Simulation'[Staffing] = _staff, 'Simulation'[Demand Profile] = _profile, KEEPFILTERS('Simulation'[MonthNo] <= _h))
+			)
+		formatString: #,0
+		lineageTag: d9eb4b47-f638-4cb9-8a48-76cee0ad7928
+
+	measure 'Resolved Applications' =
+			IF(HASONEVALUE('Vendors'[Vendor]),
+			VAR _mix = [Selected Complexity]
+			VAR _vol = [Selected Demand]
+			VAR _staff = [Selected Staffing]
+			VAR _profile = [Selected Profile]
+			VAR _h = [Selected Horizon]
+			RETURN CALCULATE(SUM('Simulation'[Resolved]), 'Simulation'[Complexity] = _mix, 'Simulation'[Volume] = _vol, 'Simulation'[Staffing] = _staff, 'Simulation'[Demand Profile] = _profile, KEEPFILTERS('Simulation'[MonthNo] <= _h))
+			)
+		formatString: #,0
+		lineageTag: 3615cce5-c1b9-4f36-8b0f-8c2875a7baf9
+
+	measure 'Total Elapsed Days' =
+			IF(HASONEVALUE('Vendors'[Vendor]),
+			VAR _mix = [Selected Complexity]
+			VAR _vol = [Selected Demand]
+			VAR _staff = [Selected Staffing]
+			VAR _profile = [Selected Profile]
+			VAR _h = [Selected Horizon]
+			RETURN CALCULATE(SUM('Simulation'[Elapsed Days]), 'Simulation'[Complexity] = _mix, 'Simulation'[Volume] = _vol, 'Simulation'[Staffing] = _staff, 'Simulation'[Demand Profile] = _profile, KEEPFILTERS('Simulation'[MonthNo] <= _h))
+			)
+		formatString: #,0
+		isHidden
+		lineageTag: 07dad420-2735-4a62-90e6-92b0a840b434
+
+	measure 'Manual Reviews' =
+			IF(HASONEVALUE('Vendors'[Vendor]),
+			VAR _mix = [Selected Complexity]
+			VAR _vol = [Selected Demand]
+			VAR _staff = [Selected Staffing]
+			VAR _profile = [Selected Profile]
+			VAR _h = [Selected Horizon]
+			RETURN CALCULATE(SUM('Simulation'[Manual Resolved]), 'Simulation'[Complexity] = _mix, 'Simulation'[Volume] = _vol, 'Simulation'[Staffing] = _staff, 'Simulation'[Demand Profile] = _profile, KEEPFILTERS('Simulation'[MonthNo] <= _h))
+			)
+		formatString: #,0
+		lineageTag: a08ae5eb-be17-4d06-848c-e96d6ed58069
+
+	measure Exceptions =
+			IF(HASONEVALUE('Vendors'[Vendor]),
+			VAR _mix = [Selected Complexity]
+			VAR _vol = [Selected Demand]
+			VAR _staff = [Selected Staffing]
+			VAR _profile = [Selected Profile]
+			VAR _h = [Selected Horizon]
+			RETURN CALCULATE(SUM('Simulation'[Exception Resolved]), 'Simulation'[Complexity] = _mix, 'Simulation'[Volume] = _vol, 'Simulation'[Staffing] = _staff, 'Simulation'[Demand Profile] = _profile, KEEPFILTERS('Simulation'[MonthNo] <= _h))
+			)
+		formatString: #,0
+		lineageTag: 1e0f08b8-8b6a-4ef2-92d6-e006a8333176
+
+	measure 'Approved Applications' =
+			IF(HASONEVALUE('Vendors'[Vendor]),
+			VAR _mix = [Selected Complexity]
+			VAR _vol = [Selected Demand]
+			VAR _staff = [Selected Staffing]
+			VAR _profile = [Selected Profile]
+			VAR _h = [Selected Horizon]
+			RETURN CALCULATE(SUM('Simulation'[Approved]), 'Simulation'[Complexity] = _mix, 'Simulation'[Volume] = _vol, 'Simulation'[Staffing] = _staff, 'Simulation'[Demand Profile] = _profile, KEEPFILTERS('Simulation'[MonthNo] <= _h))
+			)
+		formatString: #,0
+		lineageTag: 4e91e279-ccfb-40ad-b155-ad8c2e212896
+
+	measure 'Activated Accounts' =
+			IF(HASONEVALUE('Vendors'[Vendor]),
+			VAR _mix = [Selected Complexity]
+			VAR _vol = [Selected Demand]
+			VAR _staff = [Selected Staffing]
+			VAR _profile = [Selected Profile]
+			VAR _h = [Selected Horizon]
+			RETURN CALCULATE(SUM('Simulation'[Activated]), 'Simulation'[Complexity] = _mix, 'Simulation'[Volume] = _vol, 'Simulation'[Staffing] = _staff, 'Simulation'[Demand Profile] = _profile, KEEPFILTERS('Simulation'[MonthNo] <= _h))
+			)
+		formatString: #,0
+		lineageTag: 574f523c-24d7-4fec-a71b-901b391ec91f
+
+	measure 'Operating Spend' =
+			IF(HASONEVALUE('Vendors'[Vendor]),
+			VAR _mix = [Selected Complexity]
+			VAR _vol = [Selected Demand]
+			VAR _staff = [Selected Staffing]
+			VAR _profile = [Selected Profile]
+			VAR _h = [Selected Horizon]
+			RETURN CALCULATE(SUM('Simulation'[Spend]), 'Simulation'[Complexity] = _mix, 'Simulation'[Volume] = _vol, 'Simulation'[Staffing] = _staff, 'Simulation'[Demand Profile] = _profile, KEEPFILTERS('Simulation'[MonthNo] <= _h))
+			)
+		formatString: $#,0
+		lineageTag: 459b4092-e9d3-44f8-850f-9d02fba21f0e
+
+	measure 'Fixed Spend' =
+			IF(HASONEVALUE('Vendors'[Vendor]),
+			VAR _mix = [Selected Complexity]
+			VAR _vol = [Selected Demand]
+			VAR _staff = [Selected Staffing]
+			VAR _profile = [Selected Profile]
+			VAR _h = [Selected Horizon]
+			RETURN CALCULATE(SUM('Simulation'[Fixed Spend]), 'Simulation'[Complexity] = _mix, 'Simulation'[Volume] = _vol, 'Simulation'[Staffing] = _staff, 'Simulation'[Demand Profile] = _profile, KEEPFILTERS('Simulation'[MonthNo] <= _h))
+			)
+		formatString: $#,0
+		lineageTag: 2ea75f7f-9ab8-42d9-876f-c80d2a8d6d28
+
+	measure 'FTR Raw' =
+			IF(HASONEVALUE('Vendors'[Vendor]),
+			VAR _mix = [Selected Complexity]
+			VAR _vol = [Selected Demand]
+			VAR _staff = [Selected Staffing]
+			VAR _profile = [Selected Profile]
+			VAR _h = [Selected Horizon]
+			RETURN CALCULATE(AVERAGE('Simulation'[FTR PPM]), 'Simulation'[Complexity] = _mix, 'Simulation'[Volume] = _vol, 'Simulation'[Staffing] = _staff, 'Simulation'[Demand Profile] = _profile, KEEPFILTERS('Simulation'[MonthNo] <= _h))
+			)
+		formatString: #,0
+		isHidden
+		lineageTag: 90a84240-38ba-4526-9a00-1af8b4e20663
+
+	measure 'On Time 2' =
+			IF(HASONEVALUE('Vendors'[Vendor]),
+			VAR _mix = [Selected Complexity]
+			VAR _vol = [Selected Demand]
+			VAR _staff = [Selected Staffing]
+			VAR _profile = [Selected Profile]
+			VAR _h = [Selected Horizon]
+			RETURN CALCULATE(SUM('Simulation'[OnTime2]), 'Simulation'[Complexity] = _mix, 'Simulation'[Volume] = _vol, 'Simulation'[Staffing] = _staff, 'Simulation'[Demand Profile] = _profile, KEEPFILTERS('Simulation'[MonthNo] <= _h))
+			)
+		formatString: #,0
+		isHidden
+		lineageTag: 66c80a82-d32f-4e3e-95d4-6b763d7603a7
+
+	measure 'On Time 3' =
+			IF(HASONEVALUE('Vendors'[Vendor]),
+			VAR _mix = [Selected Complexity]
+			VAR _vol = [Selected Demand]
+			VAR _staff = [Selected Staffing]
+			VAR _profile = [Selected Profile]
+			VAR _h = [Selected Horizon]
+			RETURN CALCULATE(SUM('Simulation'[OnTime3]), 'Simulation'[Complexity] = _mix, 'Simulation'[Volume] = _vol, 'Simulation'[Staffing] = _staff, 'Simulation'[Demand Profile] = _profile, KEEPFILTERS('Simulation'[MonthNo] <= _h))
+			)
+		formatString: #,0
+		isHidden
+		lineageTag: 80b821e6-7073-497b-810f-115cbf452f68
+
+	measure 'On Time 5' =
+			IF(HASONEVALUE('Vendors'[Vendor]),
+			VAR _mix = [Selected Complexity]
+			VAR _vol = [Selected Demand]
+			VAR _staff = [Selected Staffing]
+			VAR _profile = [Selected Profile]
+			VAR _h = [Selected Horizon]
+			RETURN CALCULATE(SUM('Simulation'[OnTime5]), 'Simulation'[Complexity] = _mix, 'Simulation'[Volume] = _vol, 'Simulation'[Staffing] = _staff, 'Simulation'[Demand Profile] = _profile, KEEPFILTERS('Simulation'[MonthNo] <= _h))
+			)
+		formatString: #,0
+		isHidden
+		lineageTag: a5aff037-bea3-465f-9c25-51480c0a5091
+
+	measure 'On Time 7' =
+			IF(HASONEVALUE('Vendors'[Vendor]),
+			VAR _mix = [Selected Complexity]
+			VAR _vol = [Selected Demand]
+			VAR _staff = [Selected Staffing]
+			VAR _profile = [Selected Profile]
+			VAR _h = [Selected Horizon]
+			RETURN CALCULATE(SUM('Simulation'[OnTime7]), 'Simulation'[Complexity] = _mix, 'Simulation'[Volume] = _vol, 'Simulation'[Staffing] = _staff, 'Simulation'[Demand Profile] = _profile, KEEPFILTERS('Simulation'[MonthNo] <= _h))
+			)
+		formatString: #,0
+		isHidden
+		lineageTag: 70342587-5265-4da4-84f3-a091d415c479
+
+	measure 'Open Applications' =
+			IF(HASONEVALUE('Vendors'[Vendor]),
+			VAR _mix = [Selected Complexity]
+			VAR _vol = [Selected Demand]
+			VAR _staff = [Selected Staffing]
+			VAR _profile = [Selected Profile]
+			VAR _h = [Selected Horizon]
+			VAR _last = MAXX(FILTER(VALUES('Months'[MonthNo]), 'Months'[MonthNo] <= _h), 'Months'[MonthNo])
+			RETURN IF(NOT ISBLANK(_last), CALCULATE(SUM('Simulation'[Open]), 'Simulation'[Complexity] = _mix, 'Simulation'[Volume] = _vol, 'Simulation'[Staffing] = _staff, 'Simulation'[Demand Profile] = _profile, KEEPFILTERS('Simulation'[MonthNo] <= _h), KEEPFILTERS('Simulation'[MonthNo] = _last)))
+			)
+		formatString: #,0
+		lineageTag: b5570fd5-3f98-4ae1-ba9f-05d4dbef9d2e
+
+	measure 'Overdue 2' =
+			IF(HASONEVALUE('Vendors'[Vendor]),
+			VAR _mix = [Selected Complexity]
+			VAR _vol = [Selected Demand]
+			VAR _staff = [Selected Staffing]
+			VAR _profile = [Selected Profile]
+			VAR _h = [Selected Horizon]
+			VAR _last = MAXX(FILTER(VALUES('Months'[MonthNo]), 'Months'[MonthNo] <= _h), 'Months'[MonthNo])
+			RETURN IF(NOT ISBLANK(_last), CALCULATE(SUM('Simulation'[Overdue2]), 'Simulation'[Complexity] = _mix, 'Simulation'[Volume] = _vol, 'Simulation'[Staffing] = _staff, 'Simulation'[Demand Profile] = _profile, KEEPFILTERS('Simulation'[MonthNo] <= _h), KEEPFILTERS('Simulation'[MonthNo] = _last)))
+			)
+		formatString: #,0
+		isHidden
+		lineageTag: 5fd369fa-4313-44ac-80e9-6aae34d7452d
+
+	measure 'Overdue 3' =
+			IF(HASONEVALUE('Vendors'[Vendor]),
+			VAR _mix = [Selected Complexity]
+			VAR _vol = [Selected Demand]
+			VAR _staff = [Selected Staffing]
+			VAR _profile = [Selected Profile]
+			VAR _h = [Selected Horizon]
+			VAR _last = MAXX(FILTER(VALUES('Months'[MonthNo]), 'Months'[MonthNo] <= _h), 'Months'[MonthNo])
+			RETURN IF(NOT ISBLANK(_last), CALCULATE(SUM('Simulation'[Overdue3]), 'Simulation'[Complexity] = _mix, 'Simulation'[Volume] = _vol, 'Simulation'[Staffing] = _staff, 'Simulation'[Demand Profile] = _profile, KEEPFILTERS('Simulation'[MonthNo] <= _h), KEEPFILTERS('Simulation'[MonthNo] = _last)))
+			)
+		formatString: #,0
+		isHidden
+		lineageTag: 422c1461-0871-4bd0-bc45-296f8459dfd2
+
+	measure 'Overdue 5' =
+			IF(HASONEVALUE('Vendors'[Vendor]),
+			VAR _mix = [Selected Complexity]
+			VAR _vol = [Selected Demand]
+			VAR _staff = [Selected Staffing]
+			VAR _profile = [Selected Profile]
+			VAR _h = [Selected Horizon]
+			VAR _last = MAXX(FILTER(VALUES('Months'[MonthNo]), 'Months'[MonthNo] <= _h), 'Months'[MonthNo])
+			RETURN IF(NOT ISBLANK(_last), CALCULATE(SUM('Simulation'[Overdue5]), 'Simulation'[Complexity] = _mix, 'Simulation'[Volume] = _vol, 'Simulation'[Staffing] = _staff, 'Simulation'[Demand Profile] = _profile, KEEPFILTERS('Simulation'[MonthNo] <= _h), KEEPFILTERS('Simulation'[MonthNo] = _last)))
+			)
+		formatString: #,0
+		isHidden
+		lineageTag: 502ecd95-4120-410d-8f93-1561ffe7b396
+
+	measure 'Overdue 7' =
+			IF(HASONEVALUE('Vendors'[Vendor]),
+			VAR _mix = [Selected Complexity]
+			VAR _vol = [Selected Demand]
+			VAR _staff = [Selected Staffing]
+			VAR _profile = [Selected Profile]
+			VAR _h = [Selected Horizon]
+			VAR _last = MAXX(FILTER(VALUES('Months'[MonthNo]), 'Months'[MonthNo] <= _h), 'Months'[MonthNo])
+			RETURN IF(NOT ISBLANK(_last), CALCULATE(SUM('Simulation'[Overdue7]), 'Simulation'[Complexity] = _mix, 'Simulation'[Volume] = _vol, 'Simulation'[Staffing] = _staff, 'Simulation'[Demand Profile] = _profile, KEEPFILTERS('Simulation'[MonthNo] <= _h), KEEPFILTERS('Simulation'[MonthNo] = _last)))
+			)
+		formatString: #,0
+		isHidden
+		lineageTag: 668e0527-ab6a-4c02-aced-86b247b169e0
+
+	measure 'On Time Applications' = SWITCH([Selected SLA], 2, [On Time 2], 3, [On Time 3], 5, [On Time 5], 7, [On Time 7])
+		formatString: #,0
+		lineageTag: f068b5f2-6671-4b0d-a004-cfd899613d9d
+
+	measure 'Overdue Applications' = SWITCH([Selected SLA], 2, [Overdue 2], 3, [Overdue 3], 5, [Overdue 5], 7, [Overdue 7])
+		formatString: #,0
+		lineageTag: 05630f78-63b7-49c8-89c4-69c2174cf10f
+
+	measure 'SLA Attainment' = DIVIDE([On Time Applications], [Resolved Applications])
+		formatString: 0.0%
+		lineageTag: beaed98e-8b31-4409-8dc0-736899b0ca71
+
+	measure 'Completion Rate' = DIVIDE([Resolved Applications],[Applications Received])
+		formatString: 0.0%
+		lineageTag: e5cd7a87-a17e-4123-b95b-26f276926a24
+
+	measure 'First Pass Quality' = DIVIDE([FTR Raw],1000000)
+		formatString: 0.0%
+		lineageTag: a6ea8df7-df52-4fa7-8b6d-c73b579692bd
+
+	measure 'Average Turnaround' = DIVIDE([Total Elapsed Days],[Resolved Applications])
+		formatString: 0.0
+		lineageTag: d1495924-c861-401b-868b-abfb4db6a1ac
+
+	measure 'Exception Rate' = DIVIDE([Exceptions],[Resolved Applications])
+		formatString: 0.0%
+		lineageTag: 0f2eb5d9-d3ba-4851-abdc-3042779bf9db
+
+	measure 'Cost per Resolved' = DIVIDE([Operating Spend],[Resolved Applications])
+		formatString: $#,0.00
+		lineageTag: 1953dd43-5b48-4230-aa53-4a3e240d1155
+
+	measure 'Cost per Activation' = DIVIDE([Operating Spend],[Activated Accounts])
+		formatString: $#,0.00
+		lineageTag: 5f86893f-a118-45d7-af82-f247e46ce848
+
+	measure 'Variable Spend' = IF(HASONEVALUE('Vendors'[Vendor]),[Operating Spend]-[Fixed Spend])
+		formatString: $#,0
+		lineageTag: 37fafb8c-00b9-4230-897f-c9d75d866ff8
+
+	measure 'Capacity Utilization' = DIVIDE([Resolved Applications],[Available Capacity])
+		formatString: 0.0%
+		lineageTag: 941d4f7c-e52a-4166-8ec8-549278c92d0c
+
+	measure 'Operational Score' =
+			IF(HASONEVALUE('Vendors'[Vendor]),
+			100*(0.5*[SLA Attainment]+0.25*[Completion Rate]+0.25*[First Pass Quality])
+			)
+		formatString: 0.0
+		lineageTag: 02aa8e6f-171f-4e9e-87a0-b75301dfbceb
+
+	measure 'Commercial Score' =
+			IF(HASONEVALUE('Vendors'[Vendor]),
+			VAR _min = MINX(ALL('Vendors'), CALCULATE([Cost per Resolved])) RETURN 100*DIVIDE(_min,[Cost per Resolved])
+			)
+		formatString: 0.0
+		lineageTag: c8e0f915-94eb-40f2-921f-7392916e23c5
+
+	measure 'Compliance Score' = SELECTEDVALUE('Vendors'[Compliance])
+		formatString: 0.0
+		lineageTag: d2d12159-603a-4ef8-b5df-e1ff6074b03b
+
+	measure 'Technology Score' = SELECTEDVALUE('Vendors'[Technology])
+		formatString: 0.0
+		lineageTag: 6a4503a8-c3a9-493c-af51-89d178d85557
+
+	measure 'Security Score' = SELECTEDVALUE('Vendors'[Security])
+		formatString: 0.0
+		lineageTag: 729c01bd-27b5-4f5d-acc3-a1bb676b5ef2
+
+	measure 'Implementation Score' = SELECTEDVALUE('Vendors'[Implementation])
+		formatString: 0.0
+		lineageTag: 28e296c2-c3ad-4a11-b645-8d55d364c886
+
+	measure 'Weighted Score' =
+			IF(HASONEVALUE('Vendors'[Vendor]),
+			VAR _sum = [Weight Compliance] + [Weight Operations] + [Weight Technology] + [Weight Security] + [Weight Commercial] + [Weight Implementation]
+			RETURN IF(_sum=0, DIVIDE(25*[Compliance Score] + 20*[Operational Score] + 15*[Technology Score] + 15*[Security Score] + 15*[Commercial Score] + 10*[Implementation Score],100), DIVIDE([Weight Compliance]*[Compliance Score] + [Weight Operations]*[Operational Score] + [Weight Technology]*[Technology Score] + [Weight Security]*[Security Score] + [Weight Commercial]*[Commercial Score] + [Weight Implementation]*[Implementation Score],_sum))
+			)
+		formatString: 0.0
+		lineageTag: b9edd905-e8b1-4f61-9c4b-eae16feaaccf
+
+	measure 'Preferred Vendor' =
+			VAR _candidates = FILTER(ALL('Vendors'), 'Vendors'[Gate] = "Pass")
+			VAR _rank = TOPN(1, ADDCOLUMNS(_candidates, "@Score", CALCULATE([Weighted Score], REMOVEFILTERS('Months'))), [@Score], DESC, 'Vendors'[Vendor], ASC)
+			RETURN MAXX(_rank, 'Vendors'[Vendor])
+		lineageTag: a2a28415-d1d0-47fb-a34b-f19a86d5085e
+
+	measure 'Focus Vendor' = IF(HASONEVALUE('Vendors'[Vendor]), SELECTEDVALUE('Vendors'[Vendor]), [Preferred Vendor])
+		lineageTag: ee415270-c2d1-43ce-8ef0-ad6cc6cc4b68
+
+	measure 'Focus Weighted Score' =
+			VAR _v = [Focus Vendor]
+			RETURN CALCULATE([Weighted Score], REMOVEFILTERS('Vendors'), REMOVEFILTERS('Months'), 'Vendors'[Vendor] = _v)
+		formatString: 0.0
+		lineageTag: 0e56083c-c589-4194-89e7-55c1c968dd08
+
+	measure 'Focus SLA Attainment' =
+			VAR _v = [Focus Vendor]
+			RETURN CALCULATE([SLA Attainment], REMOVEFILTERS('Vendors'), REMOVEFILTERS('Months'), 'Vendors'[Vendor] = _v)
+		formatString: 0.0%
+		lineageTag: f11f2193-7b88-489a-b215-ae8df51ee907
+
+	measure 'Focus Cost per Resolved' =
+			VAR _v = [Focus Vendor]
+			RETURN CALCULATE([Cost per Resolved], REMOVEFILTERS('Vendors'), REMOVEFILTERS('Months'), 'Vendors'[Vendor] = _v)
+		formatString: $#,0.00
+		lineageTag: 8ee3cfc4-128b-4618-b245-c9793169606d
+
+	measure 'Focus Open Applications' =
+			VAR _v = [Focus Vendor]
+			RETURN CALCULATE([Open Applications], REMOVEFILTERS('Vendors'), REMOVEFILTERS('Months'), 'Vendors'[Vendor] = _v)
+		formatString: #,0
+		lineageTag: 23d88e24-3993-439a-8ae8-5a59883f9e3f
+
+	measure 'Focus Activated Accounts' =
+			VAR _v = [Focus Vendor]
+			RETURN CALCULATE([Activated Accounts], REMOVEFILTERS('Vendors'), REMOVEFILTERS('Months'), 'Vendors'[Vendor] = _v)
+		formatString: #,0
+		lineageTag: 43cdf165-dd88-4542-b523-5b2cdd5c2286
+
+	measure 'Focus Applications Received' =
+			VAR _v = [Focus Vendor]
+			RETURN CALCULATE([Applications Received], REMOVEFILTERS('Vendors'), REMOVEFILTERS('Months'), 'Vendors'[Vendor] = _v)
+		formatString: #,0
+		lineageTag: bbc68f96-1d85-4647-9c55-ea4a750a3360
+
+	measure 'Focus Resolved Applications' =
+			VAR _v = [Focus Vendor]
+			RETURN CALCULATE([Resolved Applications], REMOVEFILTERS('Vendors'), REMOVEFILTERS('Months'), 'Vendors'[Vendor] = _v)
+		formatString: #,0
+		lineageTag: 6960541a-fb03-4a1c-a624-b95048ef61b6
+
+	measure 'Focus Approved Applications' =
+			VAR _v = [Focus Vendor]
+			RETURN CALCULATE([Approved Applications], REMOVEFILTERS('Vendors'), REMOVEFILTERS('Months'), 'Vendors'[Vendor] = _v)
+		formatString: #,0
+		lineageTag: 70533481-83e2-40ca-a7c9-14d50d828297
+
+	measure 'Focus Overdue Applications' =
+			VAR _v = [Focus Vendor]
+			RETURN CALCULATE([Overdue Applications], REMOVEFILTERS('Vendors'), REMOVEFILTERS('Months'), 'Vendors'[Vendor] = _v)
+		formatString: #,0
+		lineageTag: d2222e16-e913-4d74-bf92-d243c5ec3d0c
+
+	measure 'Focus Operating Spend' =
+			VAR _v = [Focus Vendor]
+			RETURN CALCULATE([Operating Spend], REMOVEFILTERS('Vendors'), REMOVEFILTERS('Months'), 'Vendors'[Vendor] = _v)
+		formatString: $#,0
+		lineageTag: 5eed0253-5427-4dff-bea8-a715bafac6cb
+
+	measure 'Funnel Volume' = SWITCH(SELECTEDVALUE('Stages'[Stage]), "Applications received",[Focus Applications Received],"Resolved",[Focus Resolved Applications],"Approved",[Focus Approved Applications],"Activated",[Focus Activated Accounts])
+		formatString: #,0
+		lineageTag: 4191d391-8381-4e49-9504-bb6a17501587
+
+	measure 'Metric Display' = IF(HASONEVALUE('Vendors'[Vendor]),SWITCH(SELECTEDVALUE('Metrics'[Metric]), "SLA attainment", FORMAT([SLA Attainment],"0.0%"), "Avg turnaround (days)",FORMAT([Average Turnaround],"0.0"), "First-pass quality",FORMAT([First Pass Quality],"0.0%"), "Exception rate",FORMAT([Exception Rate],"0.0%"), "Completion rate",FORMAT([Completion Rate],"0.0%"), "Open cases",FORMAT([Open Applications],"#,0"), "Overdue open",FORMAT([Overdue Applications],"#,0"), "Cost / resolved",FORMAT([Cost per Resolved],"$#,0.00")))
+		lineageTag: ec7d793f-ef65-46b0-af8c-6d4256b20cd1
+
+	measure 'Scenario Label' = [Selected Complexity] & " | " & FORMAT([Selected Demand],"#,0") & " applications/month | " & FORMAT([Selected Staffing],"0") & "% staffing | " & [Selected Profile] & " | " & FORMAT([Selected Horizon],"0") & " months"
+		lineageTag: e62d26d8-cfe8-464f-9a3f-b5a1ad4e9caf
+
+	measure 'Award Status' = VAR _v = [Preferred Vendor] VAR _sla = CALCULATE([SLA Attainment], REMOVEFILTERS('Vendors'), REMOVEFILTERS('Months'), 'Vendors'[Vendor]=_v) RETURN _v & " | " & IF(_sla<0.95, "Remediation required", "Subject to due diligence")
+		lineageTag: 0a7c5e43-c4e6-4d0c-bbde-a939aec29296
+
+	measure 'Metric Background' = IF(HASONEVALUE('Vendors'[Vendor]), SWITCH(SELECTEDVALUE('Metrics'[Metric]), "SLA attainment", IF([SLA Attainment]>=0.95,"#DCEEE3",IF([SLA Attainment]>=0.90,"#FFF0C9","#F7DEDA")), "Avg turnaround (days)", IF([Average Turnaround]<=2.5,"#DCEEE3",IF([Average Turnaround]<=3.5,"#FFF0C9","#F7DEDA")), "First-pass quality", IF([First Pass Quality]>=0.95,"#DCEEE3",IF([First Pass Quality]>=0.93,"#FFF0C9","#F7DEDA")), "Exception rate", IF([Exception Rate]<=0.04,"#DCEEE3",IF([Exception Rate]<=0.06,"#FFF0C9","#F7DEDA")), "Completion rate", IF([Completion Rate]>=0.98,"#DCEEE3",IF([Completion Rate]>=0.94,"#FFF0C9","#F7DEDA")), "Overdue open", IF([Overdue Applications]<=100,"#DCEEE3",IF([Overdue Applications]<=1000,"#FFF0C9","#F7DEDA")), "#EDF2F6"))
+		isHidden
+		lineageTag: faec0768-d8e2-4f5d-8b1f-1ac01b781d2c
+
+	column Helper
+		dataType: int64
+		isHidden
+		lineageTag: 92b751ed-ce3d-448f-b8b9-21449b94ade4
+		summarizeBy: none
+		sourceColumn: Helper
+
+	partition KPIs = m
+		mode: import
+		source =
+				let
+				    Source = #table({"Helper"}, {{1}}),
+				    Typed = Table.TransformColumnTypes(Source, {{"Helper", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

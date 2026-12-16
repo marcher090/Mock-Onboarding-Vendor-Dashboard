@@ -1,0 +1,20 @@
+table Complexity
+	lineageTag: 85aca0b8-b476-4116-8d8e-6f3d476f3dd6
+
+	column Complexity
+		dataType: string
+		lineageTag: 0ee63be4-6a06-4a27-9b73-26a48340a82c
+		summarizeBy: none
+		sourceColumn: Complexity
+
+	partition Complexity = m
+		mode: import
+		source =
+				let
+				    Source = #table({"Complexity"}, {{"Simple"}, {"Balanced"}, {"Complex"}}),
+				    Typed = Table.TransformColumnTypes(Source, {{"Complexity", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

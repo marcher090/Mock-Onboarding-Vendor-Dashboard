@@ -1,0 +1,20 @@
+table SLA
+	lineageTag: 167d5e69-fef9-490d-b984-78567a144fbe
+
+	column 'Business Days'
+		dataType: int64
+		lineageTag: c9642793-19d0-45d8-a309-35761209f53f
+		summarizeBy: none
+		sourceColumn: Business Days
+
+	partition SLA = m
+		mode: import
+		source =
+				let
+				    Source = #table({"Business Days"}, {{2}, {3}, {5}, {7}}),
+				    Typed = Table.TransformColumnTypes(Source, {{"Business Days", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,109 @@
+table Vendors
+	lineageTag: d2806eb8-cff7-411f-a34e-630a345e22c7
+
+	column Vendor
+		dataType: string
+		lineageTag: 22f2fd7e-5b68-435a-87f9-205eec944fec
+		summarizeBy: none
+		sourceColumn: Vendor
+
+	column 'Vendor Name'
+		dataType: string
+		lineageTag: b03b74f1-b3b5-4ef1-ac2d-db5c4d38a23f
+		summarizeBy: none
+		sourceColumn: Vendor Name
+
+	column 'Baseline Capacity'
+		dataType: int64
+		lineageTag: c89d0757-8018-45a5-97ae-24abf451bf64
+		summarizeBy: none
+		sourceColumn: Baseline Capacity
+
+	column 'Manual Review Rate'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 87e1a1fe-861d-405c-98e1-0d3f7f433e01
+		summarizeBy: none
+		sourceColumn: Manual Review Rate
+
+	column 'Exception Rate'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 753cd2a5-2ff3-424c-91a1-3414726c65f4
+		summarizeBy: none
+		sourceColumn: Exception Rate
+
+	column 'First Pass Rate'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: ee95b388-62dd-457d-b68a-551fd47e8726
+		summarizeBy: none
+		sourceColumn: First Pass Rate
+
+	column 'Monthly Fixed Fee'
+		dataType: int64
+		formatString: $#,0
+		lineageTag: 12c13c03-d20b-4ceb-83c7-40173fbc98bd
+		summarizeBy: none
+		sourceColumn: Monthly Fixed Fee
+
+	column 'Variable Fee'
+		dataType: int64
+		formatString: $#,0
+		lineageTag: fb31b1d8-6d01-40b3-a2dd-befb397fd02b
+		summarizeBy: none
+		sourceColumn: Variable Fee
+
+	column Compliance
+		dataType: int64
+		lineageTag: 4c3b2134-5f5a-4d1d-9175-a03655fd4223
+		summarizeBy: none
+		sourceColumn: Compliance
+
+	column Technology
+		dataType: int64
+		lineageTag: ad6aec9b-ddb7-485f-b2cb-a2217f3202f6
+		summarizeBy: none
+		sourceColumn: Technology
+
+	column Security
+		dataType: int64
+		lineageTag: 3cb8f8d7-0a1e-4871-b3a4-a9c3da40eaf8
+		summarizeBy: none
+		sourceColumn: Security
+
+	column Implementation
+		dataType: int64
+		lineageTag: 3cd6940d-1736-4dde-a307-fb092573ee6a
+		summarizeBy: none
+		sourceColumn: Implementation
+
+	column 'Go Live Weeks'
+		dataType: int64
+		lineageTag: a18acdf3-a381-4f82-8c2d-50343c5ae623
+		summarizeBy: none
+		sourceColumn: Go Live Weeks
+
+	column Gate
+		dataType: string
+		lineageTag: cbffda68-f5de-4afc-9eee-37abb8434dc3
+		summarizeBy: none
+		sourceColumn: Gate
+
+	column Risk
+		dataType: string
+		lineageTag: be25ec40-3291-47e8-a212-736148084b6a
+		summarizeBy: none
+		sourceColumn: Risk
+
+	partition Vendors = m
+		mode: import
+		source =
+				let
+				    Source = #table({"Vendor", "Vendor Name", "Baseline Capacity", "Manual Review Rate", "Exception Rate", "First Pass Rate", "Monthly Fixed Fee", "Variable Fee", "Compliance", "Technology", "Security", "Implementation", "Go Live Weeks", "Gate", "Risk"}, {{"Meridian", "Meridian Client Services", 23000, 0.19, 0.026, 0.978, 900000, 68, 91, 88, 90, 94, 10, "Pass", "Moderate"}, {"Apex", "Apex Onboarding Solutions", 21500, 0.24, 0.04, 0.965, 990000, 69, 96, 91, 94, 85, 12, "Pass", "Low"}, {"Northstar", "Northstar Operations", 19400, 0.29, 0.054, 0.947, 930000, 76, 88, 96, 91, 74, 16, "Pending", "Elevated"}}),
+				    Typed = Table.TransformColumnTypes(Source, {{"Vendor", type text}, {"Vendor Name", type text}, {"Baseline Capacity", Int64.Type}, {"Manual Review Rate", type number}, {"Exception Rate", type number}, {"First Pass Rate", type number}, {"Monthly Fixed Fee", Int64.Type}, {"Variable Fee", Int64.Type}, {"Compliance", Int64.Type}, {"Technology", Int64.Type}, {"Security", Int64.Type}, {"Implementation", Int64.Type}, {"Go Live Weeks", Int64.Type}, {"Gate", type text}, {"Risk", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

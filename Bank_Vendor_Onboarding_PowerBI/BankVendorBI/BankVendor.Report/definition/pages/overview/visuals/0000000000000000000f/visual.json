@@ -4,14 +4,13 @@
   "position": {
     "x": 16,
     "y": 268,
-    "width": 505,
-    "height": 255,
     "z": 15000,
+    "height": 255,
+    "width": 505,
     "tabOrder": 15000
   },
   "visual": {
     "visualType": "clusteredBarChart",
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Category": {
@@ -197,6 +196,39 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "3e914d975b749f921434",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Vendors"
+              }
+            },
+            "Property": "Vendor"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "de48e3618b9b8d593931",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KPIs"
+              }
+            },
+            "Property": "Weighted Score"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

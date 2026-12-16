@@ -1,0 +1,20 @@
+table Staffing
+	lineageTag: 6cb0d541-ab4d-4f08-b139-617f95c9105c
+
+	column 'Staffing %'
+		dataType: int64
+		lineageTag: 1f9e022b-547b-469e-8d95-c60be29b4eb9
+		summarizeBy: none
+		sourceColumn: Staffing %
+
+	partition Staffing = m
+		mode: import
+		source =
+				let
+				    Source = #table({"Staffing %"}, {{70}, {80}, {90}, {100}, {110}, {120}, {130}}),
+				    Typed = Table.TransformColumnTypes(Source, {{"Staffing %", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

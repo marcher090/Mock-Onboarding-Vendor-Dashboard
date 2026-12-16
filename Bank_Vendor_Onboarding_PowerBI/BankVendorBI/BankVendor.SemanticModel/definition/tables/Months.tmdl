@@ -1,0 +1,27 @@
+table Months
+	lineageTag: 024f1ffc-f82e-4fb7-aea7-94e82d4418e1
+
+	column MonthNo
+		dataType: int64
+		lineageTag: 3cc2fb74-2586-4b15-b03e-1f929ac6687c
+		summarizeBy: none
+		sourceColumn: MonthNo
+
+	column Month
+		dataType: string
+		lineageTag: 5a3ca218-b965-4abf-a380-729baae22ac7
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: MonthNo
+
+	partition Months = m
+		mode: import
+		source =
+				let
+				    Source = #table({"MonthNo", "Month"}, {{1, "Jan"}, {2, "Feb"}, {3, "Mar"}, {4, "Apr"}, {5, "May"}, {6, "Jun"}, {7, "Jul"}, {8, "Aug"}, {9, "Sep"}, {10, "Oct"}, {11, "Nov"}, {12, "Dec"}}),
+				    Typed = Table.TransformColumnTypes(Source, {{"MonthNo", Int64.Type}, {"Month", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
